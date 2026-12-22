@@ -3,7 +3,6 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.4.0/model-viewer.min.js"></script>
 <title>Martín Agostini · 3D Character &amp; Prop Artist</title>
 <link rel="icon" data-media-href="mark.svg">
 <style>
@@ -21,13 +20,13 @@ h1,h2,h3,p,figure{margin:0}h1,h2,h3{line-height:.98;letter-spacing:-.045em}h1{fo
 .kicker{color:var(--accent);font-weight:650;margin-bottom:1rem}.copy,figcaption{color:var(--muted);margin:1rem 0}.cta{display:inline-block;text-decoration:none}
 img,video{display:block;width:100%;height:auto;border-radius:6px}video{background:#282828}.hero img{background:#282828}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem;margin-top:2rem}.grid img{aspect-ratio:4/3;object-fit:cover}.project img{object-fit:contain}
-.spin{height:220vh;margin:2rem calc((100% - 100vw)/2);background:#292929}.spin figure{position:sticky;top:4.5rem;margin:0 auto}.spin model-viewer{display:block;height:calc(100vh - 5rem);width:100%;background:#292929;--poster-color:#292929;--progress-bar-color:var(--accent);--progress-bar-height:2px}.spin figcaption{text-align:center}
+.spin{height:220vh;margin:2rem calc((100% - 100vw)/2);background:#292929}.spin figure{position:sticky;top:4.5rem;margin:0 auto}.spin model-viewer{display:block;height:calc(100vh - 5rem);width:100%;background:#292929;--poster-color:#292929;--progress-bar-color:var(--accent);--progress-bar-height:2px}.mobile-turn{display:none}.spin figcaption{text-align:center}
 .gallery-link{display:block;text-decoration:none}.gallery-link img{transition:filter .2s}.gallery-link:hover img{filter:brightness(1.15)}
 .zoom{cursor:zoom-in}.lightbox{position:relative;width:min(96vw,1800px);max-width:96vw;max-height:95vh;background:#171616;color:var(--ink);border:1px solid #5b514c;padding:.8rem}.lightbox::backdrop{background:#000d}.lightbox img{max-height:80vh;object-fit:contain}.lightbox header{display:flex;justify-content:space-between;margin-bottom:.6rem;align-items:center}
 [hidden]{display:none!important}.project-detail h1{font-size:clamp(2.5rem,7vw,6rem);margin:1rem 0}
 .details{margin-top:2rem}footer{border-top:1px solid #393431}footer .links{margin-top:1.5rem}
 @media(max-width:720px){.hero,.project{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:720px),(prefers-reduced-motion:reduce){.spin{height:auto}.spin figure{position:static}.spin model-viewer{height:min(78vh,760px)}.scroll-tip{display:none}}
+@media(max-width:720px),(prefers-reduced-motion:reduce){.spin{height:auto}.spin figure{position:static}.spin model-viewer{display:none}.spin .mobile-turn{display:block;width:100%;height:auto;object-fit:contain;border-radius:0;background:#292929}.scroll-tip{display:none}}
 </style>
 </head>
 <body>
@@ -40,7 +39,7 @@ img,video{display:block;width:100%;height:auto;border-radius:6px}video{backgroun
 <section id="work">
 <p class="kicker">Character art</p><h2>NinjaCat</h2>
 <p class="copy"><span lang="es">Modelado, texturizado, rigging y animación de un personaje para videojuegos.</span><span lang="en">Modeling, texturing, rigging and animation for a game character.</span></p>
-<div class="spin"><figure><model-viewer id="turn" src="assets/models/ninjacat.glb?v=2" data-media-poster="turn-clean/17.webp" alt="NinjaCat - modelo 3D interactivo" loading="lazy" reveal="auto" interaction-prompt="none" camera-orbit="0deg 78deg auto" field-of-view="28deg" min-field-of-view="24deg" max-field-of-view="36deg" shadow-intensity="1" shadow-softness="0.85" exposure="1.05" tone-mapping="commerce" touch-action="pan-y"></model-viewer><noscript><img data-media-src="turn-clean/17.webp" alt="NinjaCat"></noscript></figure></div>
+<div class="spin"><figure><model-viewer id="turn" data-model-src="assets/models/ninjacat.glb?v=2" data-media-poster="turn-clean/17.webp" alt="NinjaCat - modelo 3D interactivo" loading="lazy" reveal="auto" interaction-prompt="none" camera-orbit="0deg 78deg auto" field-of-view="28deg" min-field-of-view="24deg" max-field-of-view="36deg" shadow-intensity="1" shadow-softness="0.85" exposure="1.05" tone-mapping="commerce" touch-action="pan-y"></model-viewer><img class="mobile-turn" data-media-src="turn-clean/17.webp" alt="NinjaCat"><noscript><img data-media-src="turn-clean/17.webp" alt="NinjaCat"></noscript></figure></div>
 <div class="grid">
 <figure><img loading="lazy" data-media-src="wire.jpg" alt="NinjaCat wireframe"><figcaption><span lang="es">Topología</span><span lang="en">Topology</span></figcaption></figure>
 <figure><img loading="lazy" data-media-src="cat2.jpg" alt="NinjaCat UV"><figcaption>UVs</figcaption></figure>
@@ -88,6 +87,30 @@ let targetOrbit = 0;
 let currentOrbit = 0;
 let lastFrameTime = performance.now();
 let turntableVisible = false;
+let viewerModulePromise;
+
+function loadDesktopViewer() {
+  if (staticView.matches) {
+    viewer.removeAttribute('src');
+    return Promise.resolve(false);
+  }
+  if (!viewerModulePromise) {
+    viewerModulePromise = new Promise((resolve, reject) => {
+      const script = document.createElement('script');
+      script.type = 'module';
+      script.src = 'https://ajax.googleapis.com/ajax/libs/model-viewer/4.4.0/model-viewer.min.js';
+      script.addEventListener('load', resolve, {once:true});
+      script.addEventListener('error', reject, {once:true});
+      document.head.append(script);
+    });
+  }
+  return viewerModulePromise.then(() => {
+    if (!staticView.matches && !viewer.hasAttribute('src')) {
+      viewer.setAttribute('src', viewer.dataset.modelSrc);
+    }
+    return true;
+  });
+}
 
 function updateTurntableTarget() {
   const {top, height} = region.getBoundingClientRect();
@@ -107,9 +130,9 @@ function animateTurntable(now) {
 }
 
 function configureTurntableMode() {
-  viewer.cameraControls = staticView.matches;
   updateTurntableTarget();
-  if (staticView.matches) viewer.cameraOrbit = '0deg 78deg auto';
+  if (staticView.matches) viewer.removeAttribute('src');
+  else loadDesktopViewer().catch(() => {});
 }
 
 addEventListener('scroll', updateTurntableTarget, {passive: true});
@@ -121,10 +144,12 @@ new IntersectionObserver(entries => {
   const wasVisible = turntableVisible;
   turntableVisible = entries[0].isIntersecting;
   if (turntableVisible && !wasVisible && !staticView.matches) {
-    updateTurntableTarget();
-    currentOrbit = targetOrbit;
-    lastFrameTime = performance.now();
-    requestAnimationFrame(animateTurntable);
+    loadDesktopViewer().then(() => {
+      updateTurntableTarget();
+      currentOrbit = targetOrbit;
+      lastFrameTime = performance.now();
+      requestAnimationFrame(animateTurntable);
+    }).catch(() => {});
   }
 }, {rootMargin:'100px'}).observe(region);
 const projects = {
