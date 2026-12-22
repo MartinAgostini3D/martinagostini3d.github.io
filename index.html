@@ -192,6 +192,29 @@ const ninjaCaseStudy = () => '<div class="case-intro"><p class="kicker">Game-rea
     'NinjaCat, su equipamiento, rig, texturas y animaciones son trabajo propio. Los recursos de escenario y algunos enemigos utilizados en el prototipo de Unity proceden de paquetes externos y no se presentan como obra propia.',
     'NinjaCat, its equipment, rig, textures and animations are my own work. Environment assets and some enemies used in the Unity prototype come from external asset packs and are not presented as my own work.'
   ) + '</p>';
+const anatomyCaseStudy = () => '<div class="case-intro"><p class="kicker">Anatomy study · Retopology</p><p>' +
+  bilingual(
+    'Estudio anatómico centrado en la reducción de una escultura de alta densidad a una malla optimizada, conservando la silueta y los principales volúmenes musculares.',
+    'An anatomy study focused on reducing a high-density sculpt to an optimized mesh while preserving the silhouette and primary muscle forms.'
+  ) + '</p></div>' +
+  '<div class="case-metrics">' +
+    '<div><strong>9.369.868</strong><span>' + bilingual('caras high-poly','high-poly faces') + '</span></div>' +
+    '<div><strong>8.940</strong><span>' + bilingual('caras low-poly','low-poly faces') + '</span></div>' +
+    '<div><strong>99,90 %</strong><span>' + bilingual('reducción','reduction') + '</span></div>' +
+    '<div><strong>20</strong><span>' + bilingual('islas UV','UV islands') + '</span></div>' +
+  '</div>' +
+  '<div class="case-sections">' +
+    '<article><h2>' + bilingual('Retopología','Retopology') + '</h2><p>' +
+      bilingual('Malla final de 9.055 vértices y 8.940 caras: 8.932 quads y 8 triángulos.', 'Final mesh with 9,055 vertices and 8,940 faces: 8,932 quads and 8 triangles.') +
+    '</p></article>' +
+    '<article><h2>UVs &amp; Bake</h2><p>' +
+      bilingual('Desplegado en 20 islas, 72,64 % de ocupación y sin solapes. Jaula de proyección adaptativa para conservar el detalle anatómico.', 'Unwrapped into 20 islands, 72.64% occupancy and no overlaps. Adaptive projection cage used to retain anatomical detail.') +
+    '</p></article>' +
+    '<article><h2>' + bilingual('Presentación','Presentation') + '</h2><p>' +
+      bilingual('Iluminación de estudio, materiales clay, vistas de detalle y comparación técnica high/low.', 'Studio lighting, clay materials, detail views and technical high/low comparison.') +
+    '</p></article>' +
+  '</div>' +
+  '<p class="case-note">Blender · Cycles · Substance 3D Painter</p>';
 projectGrid.previousElementSibling.innerHTML = bilingual('Proyectos','Projects');
 projectGrid.innerHTML = Object.entries(projects).map(([key,[es,en,images]]) =>
   '<a class="gallery-link" href="?proyecto=' + key + '"><figure><img loading="lazy" decoding="async" src="' + media(images[0][0]) + '" alt=""><figcaption>' + bilingual(es,en) + '</figcaption></figure></a>').join('');
@@ -202,7 +225,7 @@ if (currentProject) {
   document.querySelector('nav a[href="#work"]').href = home + '#projects';
   const [es,en,images] = currentProject;
   detail.innerHTML = '<section><a href="' + home + '#projects">' + bilingual('Volver a proyectos','Back to projects') +
-    '</a><h1>' + bilingual(es,en) + '</h1>' + (selected === 'ninjacat' ? ninjaCaseStudy() : '') + '<div class="grid">' + images.map(([src,esLabel,enLabel]) =>
+    '</a><h1>' + bilingual(es,en) + '</h1>' + (selected === 'ninjacat' ? ninjaCaseStudy() : selected === 'anatomy' ? anatomyCaseStudy() : '') + '<div class="grid">' + images.map(([src,esLabel,enLabel]) =>
     '<figure><img loading="lazy" decoding="async" src="' + media(src) + '" alt="' + esLabel + ' / ' + enLabel + '"><figcaption>' +
     bilingual(esLabel,enLabel) + '</figcaption></figure>').join('') + '</div>' +
     (selected === 'kandinsky' ? '<video class="details" controls playsinline preload="none" poster="' + media('ka0.jpg') + '" src="' + media('kandinsky.mp4') + '"></video>' : '') + '</section>';
