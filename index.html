@@ -156,7 +156,7 @@ projectGrid.innerHTML = Object.entries(projects).map(([key,[es,en,images]]) =>
   '<a class="gallery-link" href="?proyecto=' + key + '"><figure><img loading="lazy" decoding="async" src="' + media(images[0][0]) + '" alt=""><figcaption>' + bilingual(es,en) + '</figcaption></figure></a>').join('');
 if (currentProject) {
   document.querySelector('#top').hidden = true;
-  const home = location.pathname.split('/').pop();
+  const home = location.pathname || '/';
   document.querySelector('nav > a').href = home;
   document.querySelector('nav a[href="#work"]').href = home + '#projects';
   const [es,en,images] = currentProject;
