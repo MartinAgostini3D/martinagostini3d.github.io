@@ -1,0 +1,62 @@
+NinjaCat: The Five Relics
+Créditos de audio
+
+M01 — PerituneMaterial_Hanagoyomi2.ogg — PeriTune · Sei Mutsuki (むつき醒)
+https://peritune.com/blog/2021/03/29/hanagoyomi2/
+Creative Commons Attribution 4.0 International — https://creativecommons.org/licenses/by/4.0/
+Cambios de NinjaCat. Transcodificación a WAV PCM de 24 bits y ajuste de -3 dB. Renombrado e importación con la compresión de Unity según plataforma.
+
+M03 — PerituneMaterial_Sakuya2.mp3 — PeriTune · Sei Mutsuki (むつき醒)
+https://peritune.com/blog/2016/01/01/sakuya2/
+Creative Commons Attribution 4.0 International — https://creativecommons.org/licenses/by/4.0/
+Cambios de NinjaCat. Contenido original conservado en el archivo fuente. Renombrado e importación con la compresión de Unity según plataforma.
+
+M05 — PerituneMaterial_Kengeki_loop.ogg — PeriTune · Sei Mutsuki (むつき醒)
+https://peritune.com/blog/2021/08/17/kengeki/
+Creative Commons Attribution 4.0 International — https://creativecommons.org/licenses/by/4.0/
+Cambios de NinjaCat. Transcodificación a WAV PCM de 24 bits y ajuste de -3 dB. Renombrado e importación con la compresión de Unity según plataforma.
+
+M09 — Heavy_ConceptB.wav — cynicmusic
+https://opengameart.org/content/victory-fanfare-short
+CC0 1.0 Universal — https://creativecommons.org/publicdomain/zero/1.0/
+Cambios de NinjaCat. Transcodificación a WAV PCM de 24 bits y ajuste de -3 dB. Renombrado e importación con la compresión de Unity según plataforma.
+
+M10 — Game over jingle.ogg — Kosmo The Cat
+https://opengameart.org/content/game-over-short-jingle
+CC0 1.0 Universal — https://creativecommons.org/publicdomain/zero/1.0/
+Cambios de NinjaCat. Contenido original conservado en el archivo fuente. Renombrado e importación con la compresión de Unity según plataforma.
+
+A01 — Forest_Ambience.mp3 — TinyWorlds
+https://opengameart.org/content/forest-ambience
+CC0 1.0 Universal — https://creativecommons.org/publicdomain/zero/1.0/
+Cambios de NinjaCat. Transcodificación a WAV PCM de 24 bits y ajuste de +9 dB. Renombrado e importación con la compresión de Unity según plataforma.
+
+S01 — swish-2.wav — artisticdude
+https://opengameart.org/content/swishes-sound-pack
+CC0 1.0 Universal — https://creativecommons.org/publicdomain/zero/1.0/
+Cambios de NinjaCat. Contenido original conservado en el archivo fuente. Renombrado e importación con la compresión de Unity según plataforma.
+
+S03 — qubodupImpactMeat01.ogg — Iwan «qubodup» Gabovitch
+https://opengameart.org/content/impact
+CC0 1.0 Universal — https://creativecommons.org/publicdomain/zero/1.0/
+Cambios de NinjaCat. Contenido original conservado en el archivo fuente. Renombrado e importación con la compresión de Unity según plataforma.
+
+S05 — jump.wav — MoxieCat
+https://opengameart.org/content/8-bit-platformer-sfx-0
+CC0 1.0 Universal — https://creativecommons.org/publicdomain/zero/1.0/
+Cambios de NinjaCat. Contenido original conservado en el archivo fuente. Renombrado e importación con la compresión de Unity según plataforma.
+
+S08 — coin.ogg — KillGorack
+https://opengameart.org/content/coin-sprite
+CC0 1.0 Universal — https://creativecommons.org/publicdomain/zero/1.0/
+Cambios de NinjaCat. Transcodificación a WAV PCM de 24 bits y ajuste de -3 dB. Renombrado e importación con la compresión de Unity según plataforma.
+
+S10 — Magic Shield.wav — spookymodem
+https://opengameart.org/content/magic-shield
+Creative Commons Attribution 3.0 Unported — https://creativecommons.org/licenses/by/3.0/
+Cambios de NinjaCat. Contenido original conservado en el archivo fuente. Renombrado e importación con la compresión de Unity según plataforma.
+
+U02 — Menu Confirm.mp3 — Joth
+https://opengameart.org/content/7-assorted-sound-effects-menu-level-up
+CC0 1.0 Universal — https://creativecommons.org/publicdomain/zero/1.0/
+Cambios de NinjaCat. Contenido original conservado en el archivo fuente. Renombrado e importación con la compresión de Unity según plataforma.
