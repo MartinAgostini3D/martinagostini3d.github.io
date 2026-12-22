@@ -25,7 +25,9 @@ img,video{display:block;width:100%;height:auto;border-radius:6px}video{backgroun
 .zoom{cursor:zoom-in}.lightbox{position:relative;width:min(96vw,1800px);max-width:96vw;max-height:95vh;background:#171616;color:var(--ink);border:1px solid #5b514c;padding:.8rem}.lightbox::backdrop{background:#000d}.lightbox img{max-height:80vh;object-fit:contain}.lightbox header{display:flex;justify-content:space-between;margin-bottom:.6rem;align-items:center}
 [hidden]{display:none!important}.project-detail h1{font-size:clamp(2.5rem,7vw,6rem);margin:1rem 0}
 .details{margin-top:2rem}footer{border-top:1px solid #393431}footer .links{margin-top:1.5rem}
+.case-intro{max-width:72ch;margin:1.5rem 0 2.5rem}.case-intro p{color:var(--muted);margin-top:1rem}.case-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:#393431;border:1px solid #393431;margin:2rem 0}.case-metrics div{background:#1b1918;padding:1.25rem}.case-metrics strong{display:block;color:var(--accent);font-size:clamp(1.35rem,3vw,2rem);line-height:1}.case-metrics span{display:block;color:var(--muted);margin-top:.45rem}.case-sections{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem;margin:2.5rem 0}.case-sections article{border:1px solid #393431;padding:1.4rem;background:#1b1918}.case-sections h2{font-size:1.5rem;letter-spacing:-.02em}.case-sections p{color:var(--muted);margin-top:.8rem}.case-note{border-left:3px solid var(--accent);padding:1rem 1.25rem;background:#1b1918;color:var(--muted);margin:2rem 0 3rem}
 @media(max-width:720px){.hero,.project{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:720px){.case-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.case-sections{grid-template-columns:1fr}}
 @media(max-width:720px),(prefers-reduced-motion:reduce){.spin{height:auto}.spin figure{position:static}.spin model-viewer{display:none}.spin .mobile-turn{display:block;width:100%;height:auto;object-fit:contain;border-radius:0;background:#292929}.scroll-tip{display:none}}
 </style>
 </head>
@@ -166,6 +168,30 @@ const detail = document.querySelector('#project-detail');
 const selected = new URLSearchParams(location.search).get('proyecto');
 const currentProject = Object.hasOwn(projects, selected) && projects[selected];
 const projectGrid = document.querySelector('#top section:last-child .grid');
+const ninjaCaseStudy = () => '<div class="case-intro"><p class="kicker">Game-ready character</p><p>' +
+  bilingual(
+    'Personaje original creado para un videojuego de plataformas. Me encargué del modelado, topología, UVs, texturizado PBR, rigging, animación e integración en Unity.',
+    'Original character created for a platform game. I handled modeling, topology, UVs, PBR texturing, rigging, animation and Unity integration.'
+  ) + '</p></div>' +
+  '<div class="case-metrics">' +
+    '<div><strong>6.057</strong><span>' + bilingual('vértices','vertices') + '</span></div>' +
+    '<div><strong>6.002</strong><span>' + bilingual('polígonos','polygons') + '</span></div>' +
+    '<div><strong>11.929</strong><span>' + bilingual('triángulos','triangles') + '</span></div>' +
+    '<div><strong>12</strong><span>' + bilingual('objetos de malla','mesh objects') + '</span></div>' +
+  '</div>' +
+  '<div class="case-sections">' +
+    '<article><h2>' + bilingual('Responsabilidades','Responsibilities') + '</h2><p>' +
+      bilingual('Diseño y producción completa del personaje, incluida la katana y su funda. Preparación del modelo para animación y uso en tiempo real.', 'Full character production, including the katana and scabbard. Model preparation for animation and real-time use.') +
+    '</p></article>' +
+    '<article><h2>' + bilingual('Proceso técnico','Technical process') + '</h2><p>' +
+      bilingual('Malla game-ready, UVs, mapas PBR, rig con Rigify, animaciones propias y validación dentro de Unity.', 'Game-ready mesh, UVs, PBR maps, Rigify rig, original animations and validation inside Unity.') +
+    '</p></article>' +
+    '<article><h2>' + bilingual('Herramientas','Tools') + '</h2><p>Blender · Substance 3D Painter · Unity · Visual Studio Code</p></article>' +
+  '</div>' +
+  '<p class="case-note">' + bilingual(
+    'NinjaCat, su equipamiento, rig, texturas y animaciones son trabajo propio. Los recursos de escenario y algunos enemigos utilizados en el prototipo de Unity proceden de paquetes externos y no se presentan como obra propia.',
+    'NinjaCat, its equipment, rig, textures and animations are my own work. Environment assets and some enemies used in the Unity prototype come from external asset packs and are not presented as my own work.'
+  ) + '</p>';
 projectGrid.previousElementSibling.innerHTML = bilingual('Proyectos','Projects');
 projectGrid.innerHTML = Object.entries(projects).map(([key,[es,en,images]]) =>
   '<a class="gallery-link" href="?proyecto=' + key + '"><figure><img loading="lazy" decoding="async" src="' + media(images[0][0]) + '" alt=""><figcaption>' + bilingual(es,en) + '</figcaption></figure></a>').join('');
@@ -176,7 +202,7 @@ if (currentProject) {
   document.querySelector('nav a[href="#work"]').href = home + '#projects';
   const [es,en,images] = currentProject;
   detail.innerHTML = '<section><a href="' + home + '#projects">' + bilingual('Volver a proyectos','Back to projects') +
-    '</a><h1>' + bilingual(es,en) + '</h1><div class="grid">' + images.map(([src,esLabel,enLabel]) =>
+    '</a><h1>' + bilingual(es,en) + '</h1>' + (selected === 'ninjacat' ? ninjaCaseStudy() : '') + '<div class="grid">' + images.map(([src,esLabel,enLabel]) =>
     '<figure><img loading="lazy" decoding="async" src="' + media(src) + '" alt="' + esLabel + ' / ' + enLabel + '"><figcaption>' +
     bilingual(esLabel,enLabel) + '</figcaption></figure>').join('') + '</div>' +
     (selected === 'kandinsky' ? '<video class="details" controls playsinline preload="none" poster="' + media('ka0.jpg') + '" src="' + media('kandinsky.mp4') + '"></video>' : '') + '</section>';
